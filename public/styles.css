@@ -1,0 +1,199 @@
+:root {
+  --primary: #ff6b35;
+  --primary-dark: #e85a28;
+  --bg: #f7f7f8;
+  --card: #ffffff;
+  --text: #2b2b2b;
+  --muted: #8a8a8a;
+  --border: #ececec;
+  --nav-h: 60px;
+  --header-h: 52px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  padding-top: var(--header-h);
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+  min-height: 100vh;
+}
+
+/* 顶栏 */
+.app-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+.app-header h1 { font-size: 18px; margin: 0; font-weight: 600; }
+
+/* 视图切换 */
+.view { display: none; padding: 12px; max-width: 640px; margin: 0 auto; }
+.view.active { display: block; }
+
+/* 日期栏 */
+.date-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+}
+.date-nav {
+  width: 40px; height: 40px;
+  border: none; background: var(--bg);
+  border-radius: 10px;
+  font-size: 24px; color: var(--primary);
+  line-height: 1;
+}
+.date-center { text-align: center; flex: 1; }
+.date-center input[type=date] {
+  border: none; background: transparent;
+  font-size: 17px; font-weight: 600; color: var(--text);
+  text-align: center;
+}
+.date-label { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* 餐次标签 */
+.meal-tabs {
+  display: flex; gap: 8px; margin-bottom: 14px;
+}
+.meal-tab {
+  flex: 1; padding: 10px 0;
+  border: none; border-radius: 10px;
+  background: var(--card); color: var(--muted);
+  font-size: 15px; font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.meal-tab.active { background: var(--primary); color: #fff; }
+
+/* 菜品选择区 */
+.dish-picker { display: flex; flex-direction: column; gap: 14px; }
+.cat-group { background: var(--card); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.04); }
+.cat-title {
+  font-size: 13px; font-weight: 600; color: var(--muted);
+  padding: 10px 14px 4px;
+}
+.dish-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; border-top: 1px solid var(--border);
+}
+.dish-row:first-of-type { border-top: none; }
+.dish-row.selected { background: #fff7f3; }
+.dish-info { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+.dish-check {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 15px; flex-shrink: 0;
+  transition: all .15s;
+}
+.dish-row.selected .dish-check { background: var(--primary); border-color: var(--primary); }
+.dish-name { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 数量步进 */
+.qty-control { display: flex; align-items: center; gap: 10px; }
+.qty-control.hidden { display: none; }
+.qty-btn {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid var(--primary); background: #fff; color: var(--primary);
+  font-size: 18px; line-height: 1; display: flex; align-items: center; justify-content: center;
+}
+.qty-num { min-width: 20px; text-align: center; font-size: 16px; font-weight: 600; }
+
+/* 添加菜品表单 */
+.add-dish { display: flex; gap: 8px; margin-bottom: 14px; }
+.add-dish input[type=text] {
+  flex: 1; min-width: 0; padding: 11px 12px;
+  border: 1px solid var(--border); border-radius: 10px; font-size: 15px;
+  background: var(--card);
+}
+.add-dish select {
+  padding: 0 8px; border: 1px solid var(--border); border-radius: 10px;
+  font-size: 14px; background: var(--card);
+}
+.add-dish button {
+  padding: 0 14px; border: none; border-radius: 10px;
+  background: var(--primary); color: #fff; font-size: 15px; font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 菜品列表 */
+.dish-list { display: flex; flex-direction: column; gap: 8px; }
+.dish-item {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--card); border-radius: 12px; padding: 12px 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.dish-item .meta { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+.cat-badge {
+  font-size: 12px; padding: 2px 8px; border-radius: 20px;
+  background: #fff0ea; color: var(--primary); flex-shrink: 0;
+}
+.dish-item .name { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dish-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.icon-btn {
+  border: none; background: var(--bg); border-radius: 8px;
+  padding: 6px 10px; font-size: 13px; color: var(--muted);
+}
+.icon-btn.del { color: #e5484d; }
+
+/* 汇总页 */
+.summary-date { font-size: 17px; font-weight: 600; margin-bottom: 12px; text-align: center; }
+.summary-content { display: flex; flex-direction: column; gap: 12px; }
+.summary-meal { background: var(--card); border-radius: 14px; padding: 12px 16px; box-shadow: 0 1px 4px rgba(0,0,0,.04); }
+.summary-meal h3 { margin: 0 0 8px; font-size: 15px; color: var(--primary); }
+.summary-meal ul { margin: 0; padding-left: 18px; }
+.summary-meal li { padding: 3px 0; font-size: 15px; }
+.summary-meal .qty { color: var(--muted); font-size: 13px; margin-left: 6px; }
+
+/* 空提示 */
+.empty-hint { text-align: center; color: var(--muted); padding: 50px 20px; font-size: 15px; line-height: 1.6; }
+
+/* 底部导航 */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--card);
+  display: flex; border-top: 1px solid var(--border);
+  z-index: 50;
+}
+.nav-btn {
+  flex: 1; border: none; background: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; font-size: 22px; color: var(--muted);
+}
+.nav-btn span { font-size: 11px; }
+.nav-btn.active { color: var(--primary); }
+
+/* Toast 提示 */
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--nav-h) + 24px);
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(0,0,0,.82); color: #fff;
+  padding: 10px 18px; border-radius: 24px; font-size: 14px;
+  opacity: 0; pointer-events: none; transition: all .25s; z-index: 100;
+  max-width: 80%;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }

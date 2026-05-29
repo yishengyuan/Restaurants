@@ -1,0 +1,14 @@
+{
+  "name": "home-meal-ordering",
+  "version": "1.0.0",
+  "description": "家庭版点餐系统 - 一日三餐菜单管理与点餐",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

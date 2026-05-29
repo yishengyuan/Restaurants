@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff6b35" />
+  <title>家庭点餐</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>🍽️ 家庭点餐</h1>
+  </header>
+
+  <!-- 点餐页 -->
+  <main id="view-order" class="view active">
+    <div class="date-bar">
+      <button class="date-nav" id="prevDay" aria-label="前一天">‹</button>
+      <div class="date-center">
+        <input type="date" id="datePicker" />
+        <span class="date-label" id="dateLabel"></span>
+      </div>
+      <button class="date-nav" id="nextDay" aria-label="后一天">›</button>
+    </div>
+
+    <div class="meal-tabs" id="mealTabs">
+      <button class="meal-tab active" data-meal="breakfast">早餐</button>
+      <button class="meal-tab" data-meal="lunch">午餐</button>
+      <button class="meal-tab" data-meal="dinner">晚餐</button>
+    </div>
+
+    <div id="dishPicker" class="dish-picker">
+      <!-- 按分类渲染可勾选菜品 -->
+    </div>
+
+    <div id="orderEmpty" class="empty-hint" hidden>
+      还没有菜品，先去「菜品」页录入吧 👉
+    </div>
+  </main>
+
+  <!-- 菜品管理页 -->
+  <main id="view-dishes" class="view">
+    <form id="addDishForm" class="add-dish">
+      <input type="text" id="dishName" placeholder="菜名，如：番茄炒蛋" maxlength="30" autocomplete="off" />
+      <select id="dishCategory">
+        <option value="荤菜">荤菜</option>
+        <option value="素菜">素菜</option>
+        <option value="主食">主食</option>
+        <option value="汤">汤</option>
+        <option value="饮品">饮品</option>
+        <option value="其他">其他</option>
+      </select>
+      <button type="submit">＋ 添加</button>
+    </form>
+    <div id="dishList" class="dish-list"></div>
+    <div id="dishEmpty" class="empty-hint" hidden>还没有菜品，添加第一道菜吧～</div>
+  </main>
+
+  <!-- 当日汇总页 -->
+  <main id="view-summary" class="view">
+    <div class="summary-date" id="summaryDate"></div>
+    <div id="summaryContent" class="summary-content"></div>
+    <div id="summaryEmpty" class="empty-hint" hidden>这一天还没点菜哦～</div>
+  </main>
+
+  <!-- 底部导航 -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="order">🛒<span>点餐</span></button>
+    <button class="nav-btn" data-view="summary">📋<span>今日菜单</span></button>
+    <button class="nav-btn" data-view="dishes">📖<span>菜品</span></button>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
